@@ -22,9 +22,9 @@ use Contao\PageModel;
 use Contao\StringUtil;
 use Contao\Validator;
 use Symfony\Contracts\Translation\TranslatorInterface;
-use WEM\ContaoFormDataManagerBundle\Classes\FormUtil;
 use WEM\ContaoFormDataManagerBundle\Model\FormStorage;
 use WEM\ContaoFormDataManagerBundle\Model\FormStorageData;
+use WEM\ContaoFormDataManagerBundle\Service\FormStorageValueFormatter;
 use WEM\PersonalDataManagerBundle\Model\PersonalData;
 use WEM\PersonalDataManagerBundle\Service\PersonalDataManagerUi;
 use WEM\UtilsBundle\Classes\Files as FileUtil;
@@ -43,6 +43,7 @@ class UiListener
     public function __construct(
         private readonly TranslatorInterface $translator,
         private readonly PersonalDataManagerUi $personalDataManagerUi,
+        private readonly FormStorageValueFormatter $valueFormatter,
     ) {
     }
 
@@ -227,7 +228,7 @@ class UiListener
 
     private function formatPersonalDataValue(int $pid, string $ptable, string $email, PersonalData $personalData, array $personalDatas, Model $originalModel): string
     {
-        return FormUtil::getFormStorageDataValueAsString(
+        return $this->valueFormatter->format(
             $this->personalDataManagerUi->formatSingleItemBodyPersonalDataSingleFieldValue($pid, $ptable, $email, $personalData, $personalDatas, $originalModel),
         );
     }

@@ -3,6 +3,7 @@ parameters:
     paths:
         - src
         - contao
+        - tests
     excludePaths:
         - contao/templates
     treatPhpDocTypesAsCertain: false

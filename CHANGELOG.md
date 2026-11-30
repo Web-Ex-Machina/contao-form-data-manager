@@ -15,7 +15,10 @@ v2.0.0 - Unreleased
 - Fix the error messages of the form configuration checks and of the uploaded files, which were read from non-existing language keys
 - Fix the referer page detection and the completion percentage of upload fields
 - Only load the front end script on forms managed by the Form Data Manager
-- Remove `FormUtil::getPageFromForm()`, the `Form` model, the `Backend\BackendController` and the `Dca\Field\Callback\*Conditionnal` classes
+- Replace the static `Classes\FormUtil` with the `FormConfigurationChecker` and `FormStorageValueFormatter` services
+- Add PHPUnit tests
+- Expose the front end script as `window.WEM.FormDataManager` (`FormDataManager.manage(element)` handles forms added later to the page)
+- Remove `Classes\FormUtil`, the `Form` model, the `Backend\BackendController` and the `Dca\Field\Callback\*Conditionnal` classes
 - Add ECS, Rector and PHPStan configurations
 
 v1.0.4 - 2026-04-07

@@ -14,17 +14,18 @@ namespace WEM\ContaoFormDataManagerBundle\EventListener\DataContainer;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
 use Contao\DataContainer;
 use Symfony\Contracts\Translation\TranslatorInterface;
-use WEM\ContaoFormDataManagerBundle\Classes\FormUtil;
 use WEM\ContaoFormDataManagerBundle\Exceptions\EmailFieldNotMandatoryInForm;
 use WEM\ContaoFormDataManagerBundle\Exceptions\FormNotConfiguredToStoreValues;
 use WEM\ContaoFormDataManagerBundle\Exceptions\NoEmailFieldInForm;
 use WEM\ContaoFormDataManagerBundle\Model\FormField;
 use WEM\ContaoFormDataManagerBundle\Model\FormStorage;
+use WEM\ContaoFormDataManagerBundle\Service\FormConfigurationChecker;
 
 class FormListener
 {
     public function __construct(
-        private readonly TranslatorInterface $translator
+        private readonly TranslatorInterface $translator,
+        private readonly FormConfigurationChecker $formConfigurationChecker,
     ) {
     }
 
@@ -32,7 +33,7 @@ class FormListener
     public function listItems(array $row, string $label, DataContainer $dc, array $labels): array
     {
         try {
-            FormUtil::checkFormConfigurationCompliantForFormDataManager($row['id']);
+            $this->formConfigurationChecker->check($row['id']);
 
             $labels[1] = FormStorage::countItems([
                 'pid' => $row['id'],
@@ -51,7 +52,7 @@ class FormListener
     public function onSubmit(DataContainer $dc): void
     {
         try {
-            FormUtil::checkFormConfigurationCompliantForFormDataManager($dc->id);
+            $this->formConfigurationChecker->check($dc->id);
         } catch (NoEmailFieldInForm) {
             $objFormFieldEmail = new FormField();
             $objFormFieldEmail->pid = $dc->id;

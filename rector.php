@@ -10,6 +10,7 @@ return RectorConfig::configure()
     ->withPaths([
         __DIR__.'/src',
         __DIR__.'/contao',
+        __DIR__.'/tests',
     ])
     ->withPhpSets(php84: true)
     ->withSets([

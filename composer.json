@@ -1,7 +1,13 @@
 {
     "name": "webexmachina/contao-form-data-manager",
     "description": "Bundle for manage the form data",
-    "keywords": ["form", "private data", "webexmachina", "module", "contao"],
+    "keywords": [
+        "form",
+        "private data",
+        "webexmachina",
+        "module",
+        "contao"
+    ],
     "type": "contao-bundle",
     "license": "LGPL-3.0+",
     "authors": [
@@ -38,7 +44,9 @@
         "rector/rector": "@stable",
         "phpstan/phpstan": "@stable",
         "contao/contao-rector": "dev-main",
-        "terminal42/notification_center": "^2.0"
+        "terminal42/notification_center": "^2.0",
+        "phpunit/phpunit": "^12.4",
+        "contao/test-case": "^5.7"
     },
     "suggest": {
         "terminal42/notification_center": "Adds the ##useful_data## tokens to the form generator notification type"
@@ -50,6 +58,11 @@
     "autoload": {
         "psr-4": {
             "WEM\\ContaoFormDataManagerBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "WEM\\ContaoFormDataManagerBundle\\Tests\\": "tests/"
         }
     },
     "extra": {

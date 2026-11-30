@@ -16,7 +16,7 @@ use Contao\FilesModel;
 use Contao\Model\Collection;
 use Contao\System;
 use Contao\Validator;
-use WEM\ContaoFormDataManagerBundle\Classes\FormUtil;
+use WEM\ContaoFormDataManagerBundle\Service\FormStorageValueFormatter;
 use WEM\PersonalDataManagerBundle\Model\Traits\PersonalDataTrait as PDMTrait;
 use WEM\UtilsBundle\Model\Model as CoreModel;
 
@@ -89,7 +89,8 @@ class FormStorageData extends CoreModel
 
     public function getValueAsString(): string
     {
-        return FormUtil::getFormStorageDataValueAsString($this->value);
+        // Stateless service without dependencies: models cannot use dependency injection
+        return new FormStorageValueFormatter()->format($this->value);
     }
 
     public function getValueAsStringFormatted(): string

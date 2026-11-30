@@ -1,13 +1,23 @@
 services:
+    # Services are private by default (Symfony best practice): hooks, DCA callbacks, event listeners and
+    # controllers are wired by their attributes (#[AsHook], #[AsCallback], #[AsEventListener], #[Route]),
+    # which reference the services internally and do not need them to be fetched from the container.
     _defaults:
         autowire: true
         autoconfigure: true
 
     WEM\ContaoFormDataManagerBundle\:
         resource: ../src/
-        exclude: ../src/{ContaoManager,Enum,Exceptions,Model,EventListener/NotificationCenter,ContaoFormDataManagerBundle.php}
+        exclude:
+            # Not services: data objects instantiated by Contao or by our code
+            - ../src/{Enum,Exceptions,Model}
+            # Loaded by the Contao Manager before the container exists
+            - ../src/{ContaoManager,ContaoFormDataManagerBundle.php}
+            # Depends on the optional terminal42/notification_center, registered in ContaoFormDataManagerBundle
+            - ../src/EventListener/NotificationCenter
 
-    # Legacy $GLOBALS['WEM_HOOKS'] callbacks are resolved through System::importStatic(), so they must be public
+    # The Personal Data Manager calls its $GLOBALS['WEM_HOOKS'] through System::importStatic(), which fetches
+    # them from the container: these are the only services that have to be public
     WEM\ContaoFormDataManagerBundle\EventListener\PersonalDataManager\:
         resource: ../src/EventListener/PersonalDataManager/
         public: true

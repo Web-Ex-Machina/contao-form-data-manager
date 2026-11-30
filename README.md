@@ -37,4 +37,5 @@ composer install
 vendor/bin/ecs check --fix
 vendor/bin/rector process
 vendor/bin/phpstan analyse
+vendor/bin/phpunit
 ```

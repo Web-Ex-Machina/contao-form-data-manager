@@ -20,11 +20,11 @@ use Contao\StringUtil;
 use Symfony\Cmf\Component\Routing\Candidates\CandidatesInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
-use WEM\ContaoFormDataManagerBundle\Classes\FormUtil;
 use WEM\ContaoFormDataManagerBundle\Enum\FormStorageStatus;
 use WEM\ContaoFormDataManagerBundle\Model\FormField;
 use WEM\ContaoFormDataManagerBundle\Model\FormStorage;
 use WEM\ContaoFormDataManagerBundle\Model\FormStorageData;
+use WEM\ContaoFormDataManagerBundle\Service\FormConfigurationChecker;
 
 /**
  * Stores the submitted form data in the form storage.
@@ -44,6 +44,7 @@ class ProcessFormDataListener
         #[Autowire(service: 'contao.routing.locale_candidates')]
         private readonly CandidatesInterface $routingCandidates,
         private readonly ContaoCsrfTokenManager $csrfTokenManager,
+        private readonly FormConfigurationChecker $formConfigurationChecker,
     ) {
     }
 
@@ -57,7 +58,7 @@ class ProcessFormDataListener
     {
         $formModel = $form->getModel();
 
-        if (! $formModel->storeViaFormDataManager || ! FormUtil::isFormConfigurationCompliantForFormDataManager($formModel->id)) {
+        if (! $formModel->storeViaFormDataManager || ! $this->formConfigurationChecker->isCompliant($formModel->id)) {
             return;
         }
 
