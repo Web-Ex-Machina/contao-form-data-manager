@@ -9,6 +9,7 @@ Requirements
 
 - PHP 8.4+
 - Contao 5.7+
+- `webexmachina/contao-personal-data-manager` ^2.0
 - Optional: `terminal42/notification_center` ^2.0 for the `##useful_data##` tokens
 
 Usage

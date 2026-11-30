@@ -13,7 +13,6 @@ namespace WEM\ContaoFormDataManagerBundle\EventListener\DataContainer;
 
 use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
 use Contao\DataContainer;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use WEM\ContaoFormDataManagerBundle\Model\FormStorageData;
 use WEM\PersonalDataManagerBundle\Dca\Field\Callback\Load as PdmLoadCallback;
 
@@ -24,7 +23,6 @@ use WEM\PersonalDataManagerBundle\Dca\Field\Callback\Load as PdmLoadCallback;
 class FormStorageDataValueListener
 {
     public function __construct(
-        #[Autowire(service: 'wem.personal_data_manager.dca.field.callback.load')]
         private readonly PdmLoadCallback $pdmCallback,
     ) {
         $this->pdmCallback->setFrontendField('value')->setTable(FormStorageData::getTable());

@@ -5,6 +5,7 @@ v2.0.0 - Unreleased
 ---
 **Breaking release: requires PHP 8.4 and Contao 5.7.**
 
+- Require `webexmachina/contao-personal-data-manager` ^2.0
 - Move to the Contao 5 bundle structure (`config/`, `contao/`, `public/`, `src/`) and an `AbstractBundle`
 - Register DCA callbacks with `#[AsCallback]` and hooks with `#[AsHook]` instead of service ids in DCA/config files
 - Replace the `key=export` / `key=export_all` back end module callbacks with a routed `ExportController` (`/contao/form-data-manager/export/...`) checking module permissions

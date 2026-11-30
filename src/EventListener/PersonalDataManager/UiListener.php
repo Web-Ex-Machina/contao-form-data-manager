@@ -200,7 +200,7 @@ class UiListener
     /**
      * Gathers all the personal data attached to a form storage.
      *
-     * @return list<Model>
+     * @return list<PersonalData>
      */
     private function getPersonalDataForFormStorage(FormStorage $objFormStorage): array
     {
@@ -211,11 +211,10 @@ class UiListener
         ]) ?? [] as $formStorageData) {
             $objPersonalData = PersonalData::findOneByPidAndPtableAndField((int) $formStorageData->id, FormStorageData::getTable(), 'value');
 
-            if (! $objPersonalData instanceof Collection) {
+            if (! $objPersonalData instanceof PersonalData) {
                 continue;
             }
 
-            $objPersonalData = $objPersonalData->current();
             $objPersonalData->setRow([
                 ...$objPersonalData->row(),
                 'field_label' => $formStorageData->field_label,
